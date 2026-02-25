@@ -21,7 +21,7 @@ import java.util.concurrent.ThreadLocalRandom;
 public class BankServiceImpl implements BankService {
 
     private final BankUserDao userDao = new BankUserDaoImpl(); // Or get via Singleton
-    private static final BigDecimal DAILY_LIMIT = new BigDecimal("500.00");
+    private static final BigDecimal DAILY_LIMIT = new BigDecimal("50000.00");
 
 
     @Override
@@ -256,6 +256,7 @@ public class BankServiceImpl implements BankService {
                 firstName, loanType
         );
 
+
         try {
             MailUtil.sendMail(email, subject, body);
             return true;
@@ -264,6 +265,14 @@ public class BankServiceImpl implements BankService {
             return false;
         }
     }
+// ... all your other methods ...
 
+    @Override
+    public boolean updatePassword(String email, String newPassword) {
+        // Change 'userDao' to whatever your DAO variable is named at the top of this file!
+        // (For example, it might be bankDao.updatePassword)
+        return userDao.updatePassword(email, newPassword);
+    }
 
-}
+} // <-- This is the final bracket of the whole BankServiceImpl class
+

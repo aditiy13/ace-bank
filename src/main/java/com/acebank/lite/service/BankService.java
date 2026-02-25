@@ -32,4 +32,6 @@ public interface BankService {
     public boolean recoverAccount(String email);
 
     public boolean applyForLoan(String firstName, String email, String loanType);
+
+    boolean updatePassword(String email, String newPassword);
 }

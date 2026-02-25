@@ -323,5 +323,24 @@ public class BankUserDaoImpl implements BankUserDao {
         return BigDecimal.ZERO;
     }
 
+    @Override
+    public boolean updatePassword(String email, String newPassword) {
+        String query = "UPDATE users SET password = ? WHERE email = ?";
+
+        try (java.sql.Connection conn = com.acebank.lite.util.ConnectionManager.getConnection();
+             java.sql.PreparedStatement ps = conn.prepareStatement(query)) {
+
+            ps.setString(1, newPassword);
+            ps.setString(2, email);
+
+            int rowsAffected = ps.executeUpdate();
+            return rowsAffected > 0;
+
+        } catch (java.sql.SQLException e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
 
 }

@@ -66,4 +66,9 @@ public class MailUtil {
 
         return props;
     }
+
+    public static void sendEmail(String email, String subject, String message) {
+        // This routes my ApplyLoan code directly to your awesome Async method!
+        sendMailAsync(email, subject, message);
+    }
 }
