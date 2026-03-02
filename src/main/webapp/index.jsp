@@ -5,221 +5,150 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AceBank | Secure Digital Banking</title>
+    <title>AceBank | Elite Digital Banking</title>
 
     <script src="https://cdn.tailwindcss.com"></script>
     <link href="https://cdn.jsdelivr.net/npm/remixicon@4.2.0/fonts/remixicon.css" rel="stylesheet">
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&family=Outfit:wght@500;800;900&display=swap" rel="stylesheet">
 
     <script>
-        tailwind.config = { darkMode: 'class', }
-    </script>
-
-    <script>
-        if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-            document.documentElement.classList.add('dark');
-        } else {
-            document.documentElement.classList.remove('dark');
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        royalNavy: '#001A33',
+                        electricBlue: '#007BFF'
+                    }
+                }
+            }
         }
     </script>
 
     <style>
-        body { font-family: 'Inter', sans-serif; transition: background-color 0.3s ease, color 0.3s ease; }
+        html, body { height: 100%; margin: 0; overflow: hidden; background-color: #001A33; color: white; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; display: flex; flex-direction: column; }
 
-        /* Interactive Mouse Spotlight Glow Effect */
-        #hero-grid:hover > .glow-card::after { opacity: 1; }
-        .glow-card {
-            background-color: rgba(255, 255, 255, 0.05);
-            border-radius: 1.5rem;
-            position: relative;
-            cursor: pointer;
+        /* Metallic Heading */
+        .hero-heading {
+            font-family: 'Outfit', sans-serif;
+            letter-spacing: -0.04em;
+            line-height: 0.85;
+            background: linear-gradient(180deg, #FFFFFF 40%, #007BFF 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
         }
-        .dark .glow-card { background-color: rgba(255, 255, 255, 0.02); }
-        .glow-card:hover::before { opacity: 1; }
-        .glow-card::before, .glow-card::after {
-            border-radius: inherit;
-            content: "";
-            height: 100%;
-            left: 0px;
-            opacity: 0;
-            position: absolute;
-            top: 0px;
-            transition: opacity 500ms;
-            width: 100%;
+
+        /* Hover Effect for Titan & Flow Cards */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
-        /* The glowing border */
-        .glow-card::before {
-            background: radial-gradient(800px circle at var(--mouse-x) var(--mouse-y), rgba(99, 102, 241, 0.4), transparent 40%);
-            z-index: 3;
+        .glass-card:hover {
+            transform: scale(1.05) translateX(10px);
+            background: rgba(0, 123, 255, 0.1);
+            border-color: #007BFF;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4), 0 0 20px rgba(0, 123, 255, 0.2);
         }
-        /* The inner glowing spotlight */
-        .glow-card::after {
-            background: radial-gradient(600px circle at var(--mouse-x) var(--mouse-y), rgba(99, 102, 241, 0.1), transparent 40%);
-            z-index: 1;
+
+        /* Subscriber/User Group Hover */
+        .user-group-hover:hover .avatar-stack { margin-right: 0.5rem; }
+        .user-group-hover:hover .badge-rotate { transform: rotate(360deg); }
+        .avatar-stack { transition: all 0.3s ease; }
+
+        /* General Button Hover */
+        .btn-hover { transition: all 0.3s ease; }
+        .btn-hover:hover { transform: translateY(-3px); filter: brightness(1.2); }
+
+        /* Sign In Box Style */
+        .signin-box {
+            border: 1.5px solid rgba(0, 123, 255, 0.5);
+            transition: all 0.3s ease;
         }
-        .glow-card > .card-content {
-            background-color: rgb(248, 250, 252); /* slate-50 */
-            border-radius: inherit;
-            margin: 1px;
-            height: calc(100% - 2px);
-            width: calc(100% - 2px);
-            position: relative;
-            z-index: 2;
-        }
-        .dark .glow-card > .card-content { background-color: rgb(9, 9, 11); /* zinc-950 */ }
+        .signin-box:hover { background: #007BFF; color: white !important; box-shadow: 0 0 15px rgba(0, 123, 255, 0.5); }
     </style>
 </head>
 
-<body class="bg-slate-50 text-slate-900 dark:bg-[#09090b] dark:text-zinc-200 min-h-screen selection:bg-indigo-500 selection:text-white antialiased overflow-x-hidden relative">
+<body class="antialiased">
 
-<div class="absolute top-0 right-0 w-[500px] h-[500px] bg-indigo-500/10 blur-[150px] rounded-full pointer-events-none"></div>
+<div class="absolute top-0 right-0 w-[600px] h-[600px] bg-electricBlue/5 blur-[150px] rounded-full pointer-events-none"></div>
 
-<nav class="relative z-40 max-w-7xl mx-auto px-6 py-6 flex justify-between items-center">
-    <div class="flex items-center gap-3">
-        <div class="w-10 h-10 bg-indigo-600 rounded-xl flex items-center justify-center shadow-lg">
+<nav class="relative z-50 max-w-7xl w-full mx-auto px-8 py-6 flex justify-between items-center">
+    <div class="flex items-center gap-3 group cursor-pointer">
+        <div class="w-10 h-10 bg-electricBlue rounded-xl flex items-center justify-center shadow-lg transition-transform group-hover:rotate-12">
             <i class="ri-bank-line text-xl text-white"></i>
         </div>
-        <h1 class="text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">Ace<span class="text-indigo-600">Bank</span></h1>
+        <h1 class="text-2xl font-[900] tracking-tighter text-white">Ace<span class="text-electricBlue">Bank.</span></h1>
     </div>
 
-    <div class="flex items-center gap-4 sm:gap-6">
-        <button id="theme-toggle" type="button" class="text-slate-500 dark:text-zinc-400 hover:bg-slate-200 dark:hover:bg-zinc-800 focus:outline-none rounded-full p-2.5 transition-colors">
-            <i id="theme-toggle-dark-icon" class="ri-moon-fill text-lg hidden"></i>
-            <i id="theme-toggle-light-icon" class="ri-sun-fill text-lg hidden"></i>
-        </button>
-        <a href="login.jsp" class="text-sm font-semibold text-slate-600 dark:text-zinc-300 hover:text-indigo-600 dark:hover:text-white transition-colors">Sign In</a>
-        <a href="sign-up.jsp" class="bg-slate-900 dark:bg-white text-white dark:text-slate-900 hover:bg-slate-800 dark:hover:bg-zinc-200 px-5 py-2.5 rounded-xl text-sm font-bold transition-all shadow-lg active:scale-95">
+    <div class="flex items-center gap-6">
+        <a href="login.jsp" class="signin-box px-6 py-2 rounded-xl text-[10px] font-black text-electricBlue tracking-widest uppercase">
+            Client Login
+        </a>
+        <a href="sign-up.jsp" class="bg-white text-royalNavy px-6 py-2.5 rounded-xl text-[10px] font-black btn-hover tracking-widest uppercase shadow-xl">
             Open Account
         </a>
     </div>
 </nav>
 
-<main class="relative z-10 max-w-7xl mx-auto px-6 pt-12 lg:pt-20 pb-20">
-    <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+<main class="flex-grow flex items-center justify-center px-8 pb-10">
+    <div class="max-w-7xl w-full grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
 
-        <div class="space-y-8">
-            <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-indigo-100 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-400 text-xs font-bold uppercase tracking-wider border border-indigo-200 dark:border-indigo-500/20">
-                <i class="ri-lock-2-fill"></i> Enterprise-Grade Security
+        <div class="lg:col-span-7 space-y-8">
+            <div class="inline-flex items-center gap-3 px-4 py-1.5 rounded-full bg-electricBlue/10 border border-electricBlue/20">
+                <span class="w-2 h-2 rounded-full bg-electricBlue animate-pulse"></span>
+                <span class="text-[10px] font-black uppercase tracking-[0.2em] text-electricBlue">Future of Global Finance</span>
             </div>
 
-            <h1 class="text-5xl lg:text-7xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.1]">
-                The new standard in <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 to-blue-500 dark:from-indigo-400 dark:to-blue-400">digital banking.</span>
+            <h1 class="hero-heading text-7xl lg:text-[100px] font-[900]">
+                Modern <br/> Wealth.
             </h1>
 
-            <p class="text-lg text-slate-600 dark:text-zinc-400 max-w-lg leading-relaxed">
-                Protecting your privacy and growing your wealth. Experience seamless transfers, real-time analytics, and zero hidden fees with an account built for the modern economy.
+            <p class="text-xl text-slate-400 max-w-lg leading-relaxed font-medium">
+                Elite digital banking for the modern visionary. <br/>
+                <span class="text-white font-bold">Secure. Fast. Borderless.</span>
             </p>
 
-            <div class="flex flex-col sm:flex-row gap-4 pt-4">
-                <a href="sign-up.jsp" class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-4 rounded-xl font-bold text-center transition-all shadow-xl shadow-indigo-600/20 active:scale-95 flex items-center justify-center gap-2">
-                    Get Started <i class="ri-arrow-right-line"></i>
+            <div class="flex items-center gap-8 pt-4">
+                <a href="sign-up.jsp" class="bg-electricBlue text-white px-12 py-5 rounded-[2rem] font-black text-lg btn-hover flex items-center justify-center gap-3 group">
+                    Get Started <i class="ri-arrow-right-line transition-transform group-hover:translate-x-1 text-2xl"></i>
                 </a>
+
+                <div class="hidden sm:block border-l border-slate-700 pl-8 user-group-hover cursor-pointer group">
+                    <div class="flex -space-x-3 mb-1">
+                        <img class="avatar-stack w-10 h-10 rounded-full border-2 border-royalNavy group-hover:-translate-x-2" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Felix" alt="user">
+                        <img class="avatar-stack w-10 h-10 rounded-full border-2 border-royalNavy group-hover:translate-x-0" src="https://api.dicebear.com/7.x/avataaars/svg?seed=Aneka" alt="user">
+                        <div class="badge-rotate w-10 h-10 rounded-full bg-electricBlue flex items-center justify-center text-[10px] font-black border-2 border-royalNavy transition-transform duration-700">+5k</div>
+                    </div>
+                    <p class="text-[10px] font-bold text-slate-500 tracking-widest uppercase group-hover:text-electricBlue transition-colors">Elite Members</p>
+                </div>
             </div>
         </div>
 
-        <div id="hero-grid" class="grid grid-cols-1 sm:grid-cols-2 gap-4 relative w-full group">
-
-            <div class="glow-card sm:col-span-2 p-[1px]">
-                <div class="card-content p-8 flex flex-col justify-between">
-                    <div class="w-12 h-12 rounded-full bg-emerald-100 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-6">
-                        <i class="ri-shield-keyhole-line text-2xl"></i>
-                    </div>
-                    <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Absolute Privacy</h3>
-                    <p class="text-sm text-slate-500 dark:text-zinc-400">Your financial data is protected by AES-256 encryption. We never share your personal information or transaction history.</p>
+        <div class="lg:col-span-5 flex flex-col gap-6">
+            <div class="glass-card p-8 rounded-[2.5rem] cursor-pointer group">
+                <div class="w-12 h-12 bg-electricBlue/20 text-electricBlue rounded-2xl flex items-center justify-center mb-4 border border-electricBlue/30 group-hover:bg-electricBlue group-hover:text-white transition-colors duration-300">
+                    <i class="ri-shield-flash-fill text-2xl"></i>
                 </div>
+                <h3 class="text-2xl font-[800] text-white mb-2 tracking-tight">Titan Security</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">Advanced AES-256 encryption protecting your assets with multi-layer biometrics.</p>
             </div>
 
-            <div class="glow-card p-[1px]">
-                <div class="card-content p-8 flex flex-col justify-between h-full">
-                    <div class="w-12 h-12 rounded-full bg-orange-100 dark:bg-orange-500/10 text-orange-600 dark:text-orange-400 flex items-center justify-center mb-6">
-                        <i class="ri-flashlight-line text-2xl"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Instant Transfers</h3>
-                    <p class="text-sm text-slate-500 dark:text-zinc-400">Send and receive funds globally in milliseconds with zero latency.</p>
+            <div class="glass-card p-8 rounded-[2.5rem] border-l-4 border-l-electricBlue cursor-pointer group">
+                <div class="w-12 h-12 bg-white/10 text-white rounded-2xl flex items-center justify-center mb-4 group-hover:bg-white group-hover:text-royalNavy transition-colors duration-300">
+                    <i class="ri-pulse-fill text-2xl"></i>
                 </div>
+                <h3 class="text-2xl font-[800] text-white mb-2 tracking-tight">Instant Sync</h3>
+                <p class="text-sm text-slate-400 leading-relaxed">Experience global settlements in milliseconds. No borders, no delays, pure speed.</p>
             </div>
-
-            <div class="glow-card p-[1px]">
-                <div class="card-content p-8 flex flex-col justify-between h-full">
-                    <div class="w-12 h-12 rounded-full bg-blue-100 dark:bg-blue-500/10 text-blue-600 dark:text-blue-400 flex items-center justify-center mb-6">
-                        <i class="ri-bar-chart-box-line text-2xl"></i>
-                    </div>
-                    <h3 class="text-lg font-bold text-slate-900 dark:text-white mb-2">Smart Insights</h3>
-                    <p class="text-sm text-slate-500 dark:text-zinc-400">Track your spending patterns with built-in statement generation and CSV exports.</p>
-                </div>
-            </div>
-
         </div>
     </div>
 </main>
 
-<script>
-    // 1. Mouse Spotlight Tracker Logic
-    document.getElementById("hero-grid").onmousemove = e => {
-        for(const card of document.getElementsByClassName("glow-card")) {
-            const rect = card.getBoundingClientRect(),
-                x = e.clientX - rect.left,
-                y = e.clientY - rect.top;
-            card.style.setProperty("--mouse-x", `${x}px`);
-            card.style.setProperty("--mouse-y", `${y}px`);
-        }
-    }
-
-    // 2. Theme Toggle Logic
-    var themeToggleDarkIcon = document.getElementById('theme-toggle-dark-icon');
-    var themeToggleLightIcon = document.getElementById('theme-toggle-light-icon');
-
-    if (localStorage.getItem('color-theme') === 'dark' || (!('color-theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
-        themeToggleLightIcon.classList.remove('hidden');
-    } else {
-        themeToggleDarkIcon.classList.remove('hidden');
-    }
-
-    var themeToggleBtn = document.getElementById('theme-toggle');
-    themeToggleBtn.addEventListener('click', function() {
-        themeToggleDarkIcon.classList.toggle('hidden');
-        themeToggleLightIcon.classList.toggle('hidden');
-
-        if (localStorage.getItem('color-theme')) {
-            if (localStorage.getItem('color-theme') === 'light') {
-                document.documentElement.classList.add('dark');
-                localStorage.setItem('color-theme', 'dark');
-            } else {
-                document.documentElement.classList.remove('dark');
-                localStorage.setItem('color-theme', 'light');
-            }
-        } else {
-            if (document.documentElement.classList.contains('dark')) {
-                document.documentElement.classList.remove('dark');
-                localStorage.setItem('color-theme', 'light');
-            } else {
-                document.documentElement.classList.add('dark');
-                localStorage.setItem('color-theme', 'dark');
-            }
-        }
-    });
-</script>
-
-<c:if test="${param.msg == 'logged_out' || param.logout == 'true'}">
-    <script>
-        const isDark = document.documentElement.classList.contains('dark');
-        Swal.fire({
-            title: 'Signed Out',
-            text: 'You have been securely logged out of your AceBank account.',
-            icon: 'success',
-            toast: true,
-            position: 'top-end',
-            showConfirmButton: false,
-            timer: 3000,
-            timerProgressBar: true,
-            background: isDark ? '#09090b' : '#ffffff',
-            color: isDark ? '#f4f4f5' : '#0f172a',
-            iconColor: '#10b981',
-            customClass: { popup: 'border border-slate-200 dark:border-zinc-800 shadow-xl mt-16 mr-6' }
-        });
-    </script>
-</c:if>
+<footer class="p-8 text-center text-[10px] font-bold text-slate-600 uppercase tracking-[0.5em]">
+    &copy; 2026 AceBank International &bull; Premium Member Services
+</footer>
 
 </body>
 </html>

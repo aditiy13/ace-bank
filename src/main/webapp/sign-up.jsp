@@ -44,12 +44,12 @@
             <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
                 <div class="space-y-2">
                     <label for="firstName" class="text-xs font-bold text-slate-400 uppercase tracking-wider ml-1">First Name</label>
-                    <input type="text" id="firstName" name="firstName" required placeholder="Aman"
+                    <input type="text" id="firstName" name="firstName" required placeholder="FirstName"
                            class="w-full bg-[#0f172a] border border-slate-700/50 rounded-2xl py-3.5 px-5 text-white focus:ring-2 focus:ring-orange-500 outline-none transition-all placeholder:text-slate-600">
                 </div>
                 <div class="space-y-2">
                     <label for="lastName" class="text-xs font-bold text-slate-400 uppercase tracking-wider ml-1">Last Name</label>
-                    <input type="text" id="lastName" name="lastName" required placeholder="Patel"
+                    <input type="text" id="lastName" name="lastName" required placeholder="LastName"
                            class="w-full bg-[#0f172a] border border-slate-700/50 rounded-2xl py-3.5 px-5 text-white focus:ring-2 focus:ring-orange-500 outline-none transition-all placeholder:text-slate-600">
                 </div>
             </div>
